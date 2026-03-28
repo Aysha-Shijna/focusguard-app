@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusGuard - Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">FocusGuard</h1>
+    <p class="subtitle">Stay focused. Block distractions. Track your journey.</p>
+
+    <div class="menu">
+      <a href="add.html" class="btn">➕ Add Websites</a>
+      <a href="view.html" class="btn">👁️ View / Remove</a>
+      <a href="track.html" class="btn">📊 Track Progress</a>
+      <button id="startBtn" class="btn" onclick="startStudy()">▶️ Start Study</button>
+      <button class="btn danger" onclick="unblockAll()">🧹 Unblock All & Quit</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

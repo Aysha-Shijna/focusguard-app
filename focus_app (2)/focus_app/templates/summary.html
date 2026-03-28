@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Summary - FocusGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container track-container">
+    <h1 class="title">📊 Study Summary</h1>
+    <p class="subtitle">Total time studied in this session</p>
+
+    <div class="track-stats">
+      <div class="stat-card">
+        <h2>Total Time Studied</h2>
+        <p id="totalTime" class="stat-number">00:00:00</p>
+      </div>
+    </div>
+
+    <a href="/" class="btn back">⬅️ Back to Home</a>
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:5000/api";
+
+    async function loadTotalTime() {
+      try {
+        const res = await fetch(`${API_BASE}/total_time`);
+        const data = await res.json();
+        document.getElementById("totalTime").textContent = data.total_time;
+      } catch (err) {
+        console.error(err);
+        document.getElementById("totalTime").textContent = "00:00:00";
+      }
+    }
+
+    window.onload = () => {
+      loadTotalTime();
+      // Optional: update timer every second in case user left page open
+      setInterval(loadTotalTime, 1000);
+    };
+  </script>
+</body>
+</html>
