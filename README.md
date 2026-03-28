@@ -22,3 +22,6 @@ python app.py
 ## 🎯 Future Improvements
 - Browser extension
 - Mobile app
+# focusguard-app
+A productivity-focused web application that blocks distracting websites, tracks focus time, and improves user concentration using Python and Flask.
+11df161160ede57b3364d98b130abf6d88111f1a
